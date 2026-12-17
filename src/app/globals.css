@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #03211a;
+  --color-night-2: #072b22;
+  --color-navy: #002e20;
+  --color-navy-2: #0a3b2c;
+  --color-paper: #f3f6f2;
+  --color-ink: #002e20;
+  --color-slate: #43574f;
+  --color-mist: #93aba1;
+  --color-hair: #d9e2dc;
+  --color-accent: #6fc514;
+  --color-accent-ink: #3d7a0a;
+  --color-ok: #6fc514;
+  --color-pending: #e8b443;
+  --color-danger: #c2410c;
+  --color-danger-light: #ff9b73;
+
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Type helpers ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.975rem;
+  transition:
+    background-color 0.25s var(--ease-soft),
+    color 0.25s var(--ease-soft),
+    border-color 0.25s var(--ease-soft),
+    transform 0.25s var(--ease-soft);
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-accent {
+  background: var(--color-accent);
+  color: var(--color-night);
+}
+.btn-accent .btn-arrow {
+  transition: transform 0.3s var(--ease-soft);
+}
+@media (hover: hover) {
+  .btn-accent:hover {
+    background: #82d52a;
+  }
+  .btn-accent:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+  .btn-ghost-dark:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .btn-ghost-light:hover {
+    border-color: var(--color-ink);
+  }
+}
+.btn-ghost-dark {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-paper);
+}
+.btn-ghost-light {
+  border: 1px solid var(--color-hair);
+  color: var(--color-ink);
+}
+
+
+/* ---------- Route line draw ---------- */
+.route-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.is-in .route-draw,
+.route-draw.is-in {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.2s var(--ease-soft);
+}
+.route-bar {
+  transition: transform 2.2s var(--ease-soft);
+}
+.route-bar-x { transform-origin: left; transform: scaleX(0); }
+.route-bar-y { transform-origin: top; transform: scaleY(0); }
+.is-in .route-bar { transform: none; }
+.hero-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.6s 0.35s var(--ease-soft) forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+.hero-car {
+  offset-rotate: 0deg;
+  opacity: 0;
+  animation:
+    car-in 0.4s 2.4s forwards,
+    car-move 9s 2.4s linear infinite;
+}
+@keyframes car-in {
+  to { opacity: 1; }
+}
+@keyframes car-move {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+.fade-pin {
+  opacity: 0;
+  animation: car-in 0.6s 2.6s forwards;
+}
+.map-card {
+  opacity: 0;
+  transform: translateY(8px);
+  transform-box: fill-box;
+  animation: intro 0.9s 2.9s var(--ease-soft) forwards;
+}
+.map-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pulse 2.8s 3s ease-out infinite;
+}
+@keyframes map-pulse {
+  0% { transform: scale(0.6); opacity: 0.35; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+/* On phones the headline covers the left of the map; keep only the route */
+@media (max-width: 767px) {
+  .map-card, .map-chip { display: none; }
+}
+.hero-grain {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Scroll reveal (only when JS is running) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero intro */
+.intro > * {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: intro 0.9s var(--ease-soft) forwards;
+}
+.intro > *:nth-child(2) { animation-delay: 0.08s; }
+.intro > *:nth-child(3) { animation-delay: 0.16s; }
+.intro > *:nth-child(4) { animation-delay: 0.24s; }
+@keyframes intro {
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Quiet wave ---------- */
+.wave-noise {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.is-in .wave-noise {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s var(--ease-soft);
+}
+
+/* ---------- FAQ ---------- */
+.faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq .faq-icon {
+  transition: transform 0.35s var(--ease-soft);
+}
+.faq details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+.faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.4s var(--ease-soft),
+    content-visibility 0.4s allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+}
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+}
+
+/* ---------- Forms ---------- */
+.field-input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-size: 16px; /* prevents iOS zoom */
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.field-input:focus {
+  outline: none;
+}
+.field-dark {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-paper);
+}
+.field-dark::placeholder { color: rgba(147, 171, 161, 0.7); }
+.field-dark:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(111, 197, 20, 0.2);
+}
+.field-dark[aria-invalid="true"] { border-color: var(--color-danger-light); }
+.field-dark option { background: var(--color-night); }
+
+.field-light {
+  background: var(--color-paper);
+  border: 1px solid var(--color-hair);
+  color: var(--color-ink);
+}
+.field-light::placeholder { color: #84968e; }
+.field-light:focus {
+  background: #fff;
+  border-color: var(--color-accent-ink);
+  box-shadow: 0 0 0 3px rgba(111, 197, 20, 0.18);
+}
+.field-light[aria-invalid="true"] { border-color: var(--color-danger); }
+select.field-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2393ABA1' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- App download modal ---------- */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.qr-dialog {
+  /* Reset tokens: the dialog sits inside dark sections but is its own light card */
+  --color-night: #03211a;
+  --color-paper: #f3f6f2;
+  --color-white: #ffffff;
+  --color-ink: #002e20;
+  --color-slate: #43574f;
+  --color-hair: #d9e2dc;
+  --color-accent-ink: #3d7a0a;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(26rem, calc(100vw - 2rem));
+  width: 100%;
+  color: inherit;
+}
+.qr-dialog::backdrop {
+  background: rgba(3, 33, 26, 0.62);
+  backdrop-filter: blur(6px);
+}
+.qr-dialog[open] {
+  animation: qr-in 0.38s var(--ease-soft);
+}
+.qr-dialog[open]::backdrop {
+  animation: qr-fade 0.3s ease-out;
+}
+@keyframes qr-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+}
+@keyframes qr-fade {
+  from { opacity: 0; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero-car { display: none; }
+}

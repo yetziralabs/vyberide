@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { RevealObserver } from "@/components/Reveal";
-import { Drive, Faq, HowItWorks, Pillars, QuietRide, Safety } from "@/components/Sections";
+import { Contact, Drive, Faq, HowItWorks, Pillars, QuietRide, Safety } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -23,6 +23,7 @@ export default function Home() {
         <Safety />
         <Drive />
         <Faq />
+        <Contact />
       </main>
       <Footer />
       <RevealObserver />

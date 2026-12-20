@@ -43,6 +43,8 @@ function LeadForm({
   successTitle,
   successBody,
   theme = "dark",
+  consentText = "I agree that Vyberide can contact me about this enquiry and launch updates. We only use your details for this, never sell them, and you can ask us to delete them at any time.",
+  resetLabel = "Submit another response",
 }: {
   kind: FormKind;
   fields: Field[];
@@ -50,6 +52,8 @@ function LeadForm({
   successTitle: string;
   successBody: string;
   theme?: Theme;
+  consentText?: string;
+  resetLabel?: string;
 }) {
   const uid = useId();
   const empty = Object.fromEntries(fields.map((f) => [f.name, ""]));
@@ -170,7 +174,7 @@ function LeadForm({
             setState("idle");
           }}
         >
-          Submit another response
+          {resetLabel}
         </button>
       </div>
     );
@@ -317,10 +321,7 @@ function LeadForm({
             }}
             className="mt-1 size-4 flex-none accent-[#6FC514]"
           />
-          <span>
-            I agree that Vyberide can contact me about this enquiry and launch updates. We only use your details for
-            this, never sell them, and you can ask us to delete them at any time.
-          </span>
+          <span>{consentText}</span>
         </label>
         {touched.consent && errors.consent && (
           <p id={`${uid}-consent-err`} className={errCls}>
@@ -398,6 +399,33 @@ export function DriverForm() {
           required: true,
           options: ["I own an EV", "I own another car", "No vehicle yet"],
         },
+      ]}
+    />
+  );
+}
+
+export function ContactForm() {
+  return (
+    <LeadForm
+      kind="contact"
+      theme="light"
+      submitLabel="Send message"
+      successTitle="Thanks — your message is on its way."
+      successBody="Our team will reply to the email address you gave us as soon as we can."
+      resetLabel="Send another message"
+      consentText="I agree that Vyberide can use my details to reply to this message. We never sell your information."
+      fields={[
+        { name: "name", label: "Full name", type: "text", required: true, autoComplete: "name", half: true },
+        { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", inputMode: "email", half: true },
+        {
+          name: "topic",
+          label: "What is it about?",
+          noun: "topic",
+          type: "select",
+          required: true,
+          options: ["General question", "A ride or booking", "Payments", "Becoming a driver", "Feedback", "Something else"],
+        },
+        { name: "message", label: "Message", type: "textarea", required: true, placeholder: "How can we help?" },
       ]}
     />
   );

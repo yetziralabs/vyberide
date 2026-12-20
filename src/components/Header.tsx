@@ -11,6 +11,7 @@ const nav = [
   { href: "/#safety", label: "Safety" },
   { href: "/#drive", label: "Drive" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {

@@ -1,6 +1,6 @@
 import { Check, Plus } from "lucide-react";
-import { driverPoints, driverRecruitmentOpen, driverRequirements, faqs, pillars, safety, steps } from "@/content/site";
-import { DriverForm } from "./Forms";
+import { contact, driverPoints, driverRecruitmentOpen, driverRequirements, faqs, pillars, safety, steps } from "@/content/site";
+import { ContactForm, DriverForm } from "./Forms";
 
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-8";
 
@@ -351,6 +351,36 @@ export function Faq() {
               <p className="max-w-[40rem] pb-7 pl-8 leading-relaxed text-slate">{f.a}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Contact() {
+  return (
+    <section id="contact" aria-labelledby="contact-h" className="bg-white py-24 md:py-36">
+      <div className={`${wrap} grid gap-12 md:grid-cols-12`}>
+        <div className="md:col-span-5" data-reveal>
+          <p className="label text-slate">Contact</p>
+          <h2 id="contact-h" className="display mt-5 text-[clamp(2.2rem,4.6vw,3.6rem)] text-ink">
+            Get in touch.
+          </h2>
+          <p className="mt-5 max-w-[26rem] leading-relaxed text-slate">
+            Questions about rides, payments or driving with Vyberide? Send us a message and our team will reply by email.
+          </p>
+          {contact.email && (
+            <p className="mt-8 text-sm text-slate">
+              Prefer email?{" "}
+              <a href={`mailto:${contact.email}`} className="font-medium text-ink underline underline-offset-4 hover:text-accent-ink">
+                {contact.email}
+              </a>
+            </p>
+          )}
+        </div>
+        <div className="rounded-3xl border border-hair bg-paper/60 p-6 md:col-span-7 md:p-10" data-reveal>
+          <h3 className="font-display text-xl font-semibold tracking-tight text-ink">Send us a message</h3>
+          <ContactForm />
         </div>
       </div>
     </section>

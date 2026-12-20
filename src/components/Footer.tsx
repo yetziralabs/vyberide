@@ -77,7 +77,7 @@ function SocialLinks({ links }: { links: FooterLink[] }) {
 export function Footer() {
   const year = 2026;
   return (
-    <footer className="bg-night pt-20 pb-10 text-paper md:pt-28">
+    <footer className="bg-night pt-20 pb-24 text-paper md:pt-28 md:pb-28">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -110,8 +110,11 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-16 border-t border-white/10 pt-8 text-sm text-mist">
+        <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-mist sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Vyberide. All rights reserved.</p>
+          <p>
+            Powered by <span className="font-medium text-white">Intelliserve</span>
+          </p>
         </div>
       </div>
     </footer>

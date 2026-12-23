@@ -369,8 +369,19 @@ export function Contact() {
           <p className="mt-5 max-w-[26rem] leading-relaxed text-slate">
             Questions about rides, payments or driving with Vyberide? Send us a message and our team will reply by email.
           </p>
-          {contact.email && (
+          {contact.phone && (
             <p className="mt-8 text-sm text-slate">
+              Prefer to call?{" "}
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                className="font-medium whitespace-nowrap text-ink underline underline-offset-4 hover:text-accent-ink"
+              >
+                {contact.phone}
+              </a>
+            </p>
+          )}
+          {contact.email && (
+            <p className="mt-3 text-sm text-slate">
               Prefer email?{" "}
               <a href={`mailto:${contact.email}`} className="font-medium text-ink underline underline-offset-4 hover:text-accent-ink">
                 {contact.email}

@@ -1,4 +1,4 @@
-import { footerLinks, type FooterLink } from "@/content/site";
+import { contact, footerLinks, type FooterLink } from "@/content/site";
 import { DownloadApp } from "./AppDownload";
 import { Logo } from "./Logo";
 
@@ -95,7 +95,17 @@ export function Footer() {
               <div key={col.title}>
                 <p className="label text-mist">{col.title}</p>
                 {col.title === "Connect With Us" ? (
-                  <SocialLinks links={col.links} />
+                  <>
+                    <SocialLinks links={col.links} />
+                    {contact.phone && (
+                      <a
+                        href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                        className="mt-5 inline-block whitespace-nowrap text-paper/75 transition-colors hover:text-paper"
+                      >
+                        {contact.phone}
+                      </a>
+                    )}
+                  </>
                 ) : (
                   <ul className="mt-5 grid gap-3 text-paper/75">
                     {col.links.map((l) => (

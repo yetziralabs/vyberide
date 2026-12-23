@@ -95,6 +95,7 @@ export const termsDetails = {
 /** Approved public contact channels. Empty = not yet published. */
 export const contact = {
   email: "", // e.g. "hello@vyberide.com" once approved
+  phone: "+234 906 205 0090",
   social: [] as { label: string; href: string }[],
 };
 
